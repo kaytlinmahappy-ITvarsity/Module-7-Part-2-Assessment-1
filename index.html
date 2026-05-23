@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Countdown Timer</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="timer-container">
+        <h1>Countdown Timer</h1>
+
+    <div id="display">00:00</div>
+
+        <div class="inputs">
+            <input type="number" id="minutes" placeholder="Min" min="0">
+            <input type="number" id="seconds" placeholder="Sec" min="0" max="59">
+        </div>
+
+        <div class="buttons">
+            <button class="start-btn" onclick="startTimer()">Start</button>
+            <button class="reset-btn" onclick="resetTimer()">Reset</button>
+        </div>
+    </div>
+
+<script>
+    let countdown;
+    let totalSeconds = 0;
+    
+    function startTimer() {
+    
+        clearInterval(countdown);
+    
+        const minutes =
+        parseInt(document.getElementById("minutes").value) || 0;
+    
+        const seconds =
+        parseInt(document.getElementById("seconds").value) || 0;
+    
+        totalSeconds = minutes * 60 + seconds;
+    
+        updateDisplay();
+    
+        countdown = setInterval(() => {
+    
+            if(totalSeconds <= 0){
+    
+                clearInterval(countdown);
+    
+                showPopup();
+    
+                return;
+            }
+    
+            totalSeconds--;
+    
+            updateDisplay();
+    
+        }, 1000);
+    }
+    
+    function resetTimer(){
+    
+        clearInterval(countdown);
+    
+        totalSeconds = 0;
+    
+        document.getElementById("minutes").value = "";
+    
+        document.getElementById("seconds").value = "";
+    
+        document.getElementById("display").innerHTML = "00:00";
+    }
+    
+    function updateDisplay(){
+    
+        const mins = Math.floor(totalSeconds / 60);
+    
+        const secs = totalSeconds % 60;
+    
+        document.getElementById("display").innerHTML =
+        `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+    }
+    
+    /* POPUP FUNCTION */
+    
+    function showPopup(){
+    
+        const popup = document.createElement("div");
+    
+        popup.classList.add("popup");
+    
+        popup.innerHTML = `
+            <div class="popup-content">
+                <h2>⏰ Time's Up!</h2>
+                <p>Your countdown has finished.</p>
+                <button onclick="closePopup()">Close</button>
+            </div>
+        `;
+    
+        document.body.appendChild(popup);
+    }
+    
+    function closePopup(){
+    
+        const popup = document.querySelector(".popup");
+    
+        if(popup){
+            popup.remove();
+        }
+    }
+  </script>
+
+</body>
+</html>
